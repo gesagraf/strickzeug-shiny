@@ -5,7 +5,7 @@ account: gesa-graf
 server: shinyapps.io
 hostUrl: https://api.shinyapps.io/v1
 appId: 16311415
-bundleId: 11321803
+bundleId: 11326964
 url: https://gesa-graf.shinyapps.io/stricken/
 version: 1
 asMultiple: FALSE

@@ -78,20 +78,46 @@ ui <- fluidPage(
               numericInput(inputId = "muster_reihen_cm",
                            "cm in Muster (Höhe)",
                            value = 0,
+                           min = 0)),
+
+    wellPanel(
+      strong("Anzahl der Maschen für Zu-/Abnahme"),
+
+              numericInput(inputId = "zunahme_maschen",
+                           "Maschen",
+                           value = 0,
                            min = 0),
 
+              numericInput(inputId = "zunahme_reihen",
+                           "über ... Reihen",
+                           value = 0,
+                           min = 0),
+              numericInput(inputId = "zunahme_maschen_cm",
+                           "Zunahme cm in Muster (Breite)",
+                           value = 0,
+                           min = 0),
 
-    )
+              numericInput(inputId = "zunahme_reihen_cm",
+                           "Zunahme cm in Muster (Höhe)",
+                           value = 0,
+                           min = 0))
+
 
     ),
 
     # Show a plot of the generated distribution
     mainPanel(
+      h3("Mustermaschenprobe"),
       tableOutput("mustermaschenprobe"),
+      h3("Meine Maschenprobe"),
       tableOutput("meinemaschenprobe"),
-      tableOutput("muster")
+      h3("Im Muster"),
+      tableOutput("muster"),
+      h3("Zu- und Abnahmen"),
+      tableOutput("zuundabnahmen"),
+      uiOutput("zunahme")
 
 
       )
-  )
-)
+  ))
+

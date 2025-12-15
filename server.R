@@ -55,6 +55,38 @@ server <- function(input, output) {
           )
       )})
 
+    # zunahme Maschen
+   a <-  reactive({round(input$zunahme_maschen * (input$mustermaschenprobe_maschen_cm/ input$mustermaschenprobe_maschen) * (input$meinemaschenprobe_maschen/ input$meinemaschenprobe_maschen_cm), 2)})
+   # zunahme Reihen
+   b <- reactive({round(input$zunahme_reihen * (input$mustermaschenprobe_reihen_cm/ input$mustermaschenprobe_reihen) * (input$meinemaschenprobe_reihen/ input$meinemaschenprobe_reihen_cm), 2)})
+
+   # Zunahme Tabelle
+     output$zuundabnahmen <- renderTable({
+      data.frame(
+        was = c("Maschen", "Reihen", "cm (Breite)", "cm (Höhe)"),
+        angabe_zunahme = c(input$zunahme_maschen, input$zunahme_reihen, input$zunahme_maschen_cm, input$zunahme_reihen_cm),
+        zunahme_bei_mir = c(
+          a(), b(),
+          input$zunahme_maschen_cm * (input$meinemaschenprobe_maschen/ input$meinemaschenprobe_maschen_cm),
+          input$zunahme_reihen_cm * (input$meinemaschenprobe_reihen/ input$meinemaschenprobe_reihen_cm)
+        )
+      )})
+
+
+    # Zunahmenrechner jede 2. Reihe
+     fuerxreihen <- reactive({floor(b() / 2)})
+     maschenproreihe <- reactive({a() / fuerxreihen()})
+    output$zunahme <- renderUI({
+      tagList(
+      paste0(a(), " Maschen über ", b(), " Reihen."),
+      br(),
+      paste0("Entspricht 1 Masche Zu-/Abnahme pro ",round(a()/b(), 1), " Reihe."),
+      br(),
+      paste0("Oder ", round(b()/a(), 1), " Maschen pro Reihe."),
+      br(),
+      paste0("Bzw. ", fuerxreihen(), " Mal ",  ceiling(maschenproreihe()), " Maschen in jeder Hinreihe.")
+      )})
+
   }
 
 
